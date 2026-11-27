@@ -1,0 +1,10 @@
+numpy
+pandas
+matplotlib
+seaborn
+statsmodels
+holidays
+openpyxl
+pyarrow
+jupyter
+ipykernel

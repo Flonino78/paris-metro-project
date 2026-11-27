@@ -12,3 +12,40 @@ Run `python src/filter_metro.py` with pandas installed and the GTFS files in pla
 ## Data exploration and later stages
 
 Use `notebooks/` for exploration, `src/` for reproducible processing, `results/` for analysis outputs, and `dashboard/` for the simulation and interface.
+
+## Installation
+
+### Prerequisites
+
+- Python 3.12 or later
+- Git
+- Approximately 3 GB of available disk space
+
+### Clone the repository
+
+    git clone https://github.com/Flonino78/paris-metro-project.git
+    cd paris-metro-project
+
+### Install dependencies
+
+    python -m pip install -r requirements.txt
+
+### Download and install datasets
+
+    python setup_data.py
+
+The script downloads and verifies the original datasets
+used in this project, including the GTFS snapshot,
+historical passenger validations (2021-2025), and
+processed metro datasets.
+
+Data source: Île-de-France Mobilités Open Data.
+
+### Run the notebooks
+
+    jupyter lab
+
+Open the notebooks in numerical order and run their cells.
+
+Datasets are excluded from Git and only need to be
+downloaded once.
