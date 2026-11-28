@@ -49,3 +49,39 @@ Open the notebooks in numerical order and run their cells.
 
 Datasets are excluded from Git and only need to be
 downloaded once.
+
+## Digital Twin
+
+The Digital Twin provides an interactive simulation of the Paris
+metro network based on official GTFS schedules.
+
+### Features
+
+- 16 metro lines and 321 stations.
+- Date-specific service calendar.
+- Continuous train position interpolation.
+- Client-side JavaScript animation.
+- Adjustable simulation speed.
+- Interactive geographic map.
+- Real-time simulated activity indicators.
+- Train status, destination and next-station tooltips.
+
+### Numerical validation
+
+The Python and JavaScript simulation engines were compared
+at nine timestamps on November 23, 2026.
+
+| Metric | Result |
+|---|---:|
+| Matching aggregate indicators | 27/27 |
+| Compared train positions | 2,412 |
+| Mismatches | 0 |
+| Maximum coordinate error | 0 degrees |
+| Observed animation frequency | 30 FPS |
+
+### Limitations
+
+- Train positions are simulated from scheduled GTFS data.
+- Trajectories use linear interpolation between stations.
+- Actual delays and passenger occupancy are not represented.
+- The current OpenStreetMap basemap is intended for development.
