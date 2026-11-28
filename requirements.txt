@@ -8,3 +8,6 @@ openpyxl
 pyarrow
 jupyter
 ipykernel
+
+streamlit
+pydeck
