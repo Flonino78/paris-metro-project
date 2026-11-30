@@ -9,16 +9,16 @@ ROOT = Path(__file__).resolve().parent
 
 URL = (
     "https://github.com/Flonino78/paris-metro-project/"
-    "releases/download/data-v1.0/metro-datasets-v1.tar.gz"
+    "releases/download/data-v2.0/metro-datasets-v2.tar.gz"
 )
 
-SHA256 = "f0d4e1cb68f829600146da633b5373d4120bae373017bfe272caf06d93cfc45f"
+SHA256 = "b7f3ada025714fd3685870954feead911a0fb6f1841dd22577cb89baa498dc44"
 
-MARKER = ROOT / "data" / ".datasets-v1-installed"
+MARKER = ROOT / "data" / ".datasets-v2-installed"
 
 
 def download_archive(destination):
-    print("Downloading datasets (257 MB)...")
+    print("Downloading datasets (295 MB)...")
 
     with urllib.request.urlopen(URL) as response:
         with destination.open("wb") as output:
@@ -66,7 +66,7 @@ def main():
         return
 
     with tempfile.TemporaryDirectory() as directory:
-        archive = Path(directory) / "metro-datasets-v1.tar.gz"
+        archive = Path(directory) / "metro-datasets-v2.tar.gz"
 
         download_archive(archive)
         verify_archive(archive)

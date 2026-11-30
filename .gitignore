@@ -15,3 +15,5 @@ __pycache__/
 # macOS
 .DS_Store
 data/.datasets-v1-installed
+
+data/.datasets-v2-installed

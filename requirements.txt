@@ -11,3 +11,7 @@ ipykernel
 
 streamlit
 pydeck
+
+networkx
+scikit-learn
+xgboost
