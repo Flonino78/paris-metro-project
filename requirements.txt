@@ -15,3 +15,6 @@ pydeck
 networkx
 scikit-learn
 xgboost
+
+notebook
+scipy

@@ -1,75 +1,168 @@
 # Paris Metro Digital Twin
 
-## Data sources and preparation
+An interactive digital twin of the Paris Metro combining public transport schedules, historical passenger demand, statistical analysis, machine learning, spatial clustering and graph theory.
 
-- `data/raw/gtfs/` contains the original Île-de-France Mobilités schedule feed used for the metro extracts.
-- `data/raw/validations/` contains the original rail validation files from 2021 through 2025, grouped by year. `daily/` contains `NB_FER` counts. `hourly/` contains `PROFIL_FER` shares by time slot and day type.
-- `data/processed/metro/` contains the filtered GTFS routes, trips and stop times.
-- `docs/` contains the project brief and source catalog exports.
+Developed as part of the **Programming in Data Science** engineering course at ESILV.
 
-Run `python src/filter_metro.py` with pandas installed and the GTFS files in place. The script requires the three output paths to be free before regeneration. Raw and processed datasets are excluded from Git.
+## Research Question
 
-## Data exploration and later stages
+> To what extent does the Paris Metro's transport supply meet passenger demand, and how do spatial patterns, network structure and temporal dynamics influence its accessibility and resilience?
 
-Use `notebooks/` for exploration, `src/` for reproducible processing, `results/` for analysis outputs, and `dashboard/` for the simulation and interface.
+## Project Overview
 
-## Installation
+| Indicator | Value |
+|---|---:|
+| Metro lines | 16 |
+| Metro stations | 321 |
+| Interchange stations | 61 |
+| GTFS scheduled trips | 33,704 |
+| GTFS stop-time records | 832,586 |
+| Historical demand coverage | 2021–2026 |
+| Analytical queries | 4 |
+| Interactive dashboard pages | 6 |
 
-### Prerequisites
+The project follows a Knowledge Discovery in Databases (KDD) methodology, from data acquisition and preprocessing to analytical modelling, evaluation and interactive visualization.
 
-- Python 3.12 or later
-- Git
-- Approximately 3 GB of available disk space
+## Data Sources
 
-### Clone the repository
+All transport datasets originate from Île-de-France Mobilités Open Data.
 
-    git clone https://github.com/Flonino78/paris-metro-project.git
-    cd paris-metro-project
+- **GTFS:** routes, trips, stops, stop times and service calendars.
+- **Daily passenger validations:** historical station-level passenger demand.
+- **Hourly passenger profiles:** distribution of passenger validations by time slot and day type.
 
-### Install dependencies
+The GTFS snapshot covers November 20 to December 19, 2026. Historical passenger demand extends from January 2021 to June 2026 for forecasting.
 
-    python -m pip install -r requirements.txt
+Source: https://data.iledefrance-mobilites.fr/
 
-### Download and install datasets
+Raw and processed datasets are excluded from Git and distributed separately through GitHub Releases.
 
-    python setup_data.py
+## Analytical Methodology
 
-The script downloads and verifies the original datasets
-used in this project, including the GTFS snapshot,
-historical passenger validations (2021-2025), and
-processed metro datasets.
+### Query 1 — Supply and Demand Analysis
 
-Data source: Île-de-France Mobilités Open Data.
+Evaluation of the relationship between scheduled transport supply and passenger demand.
 
-### Run the notebooks
+Methods:
 
-    jupyter lab
+- Temporal and spatial aggregation.
+- Descriptive statistics.
+- Demand pressure indicators.
+- Regression analysis.
+- Spatial autocorrelation using Moran's I.
+- Hourly supply-demand distribution comparison.
 
-Open the notebooks in numerical order and run their cells.
+Key findings:
 
-Datasets are excluded from Git and only need to be
-downloaded once.
+- Passenger demand is unevenly distributed across stations and time periods.
+- Terminal stations generally exhibit higher demand pressure.
+- Evening passenger demand represents a greater proportion of daily activity than scheduled departures.
+- Temporal supply-demand imbalance exhibits significant spatial autocorrelation.
 
-## Digital Twin
+Demand pressure is defined as passenger validations per scheduled boardable departure. It is a proxy indicator, not a direct measurement of train occupancy or saturation.
 
-The Digital Twin provides an interactive simulation of the Paris
-metro network based on official GTFS schedules.
+### Query 2 — Advanced Network Analysis
 
-### Features
+Representation of the metro network as a weighted graph using NetworkX.
 
-- 16 metro lines and 321 stations.
-- Date-specific service calendar.
+Methods:
+
+- Degree, betweenness, closeness and eigenvector centrality.
+- Dijkstra's shortest-path algorithm.
+- All-pairs travel-time estimation.
+- Articulation point and bridge detection.
+- Structural robustness analysis.
+
+Key results:
+
+| Indicator | Result |
+|---|---:|
+| Graph nodes | 321 |
+| Graph edges | 381 |
+| Connected components | 1 |
+| Average modelled shortest-path time | 13.79 min |
+| Station pairs reachable within 20 minutes | 82.94% |
+| Articulation points | 115 |
+| Bridges | 121 |
+
+Travel times represent simplified running-time estimates and exclude waiting times, transfer penalties and operational disruptions.
+
+### Query 3 — Demand Forecasting
+
+Prediction of daily metro passenger demand using historical observations and calendar features.
+
+Models:
+
+- Naive baseline.
+- Seasonal naive baseline.
+- SARIMAX.
+- XGBoost.
+
+The evaluation follows a chronological train-validation-test split to preserve temporal consistency.
+
+| Dataset | Period |
+|---|---|
+| Training | 2021–2024 |
+| Validation | 2025 |
+| Testing | January–June 2026 |
+
+The analysis includes model comparison, forecasting accuracy, multi-horizon evaluation, feature importance and prediction intervals.
+
+### Query 4 — Spatial Clustering
+
+Identification of station profiles based on geographical location and passenger demand characteristics.
+
+Methods:
+
+- Feature engineering.
+- Feature standardization.
+- K-Means clustering.
+- Hierarchical clustering.
+- Silhouette score.
+- Davies-Bouldin index.
+- Calinski-Harabasz index.
+
+The selected spatial-behavioral K-Means model identifies three station profiles.
+
+| Cluster | Stations |
+|---|---:|
+| Weekday evening-oriented | 113 |
+| Peripheral morning-oriented | 112 |
+| Central all-week activity | 80 |
+| Total | 305 |
+
+The selected model achieves a silhouette score of approximately 0.240. The clusters should therefore be interpreted as exploratory behavioral profiles rather than sharply separated station categories.
+
+## Interactive Dashboard
+
+The Streamlit dashboard provides six interactive analytical pages.
+
+| Page | Description |
+|---|---|
+| Network Overview | Geographic exploration of metro lines and stations |
+| Digital Twin | Animated simulation of scheduled train movements |
+| Supply & Demand | Comparison of transport supply and passenger demand |
+| Demand Forecasting | Historical demand, model evaluation and forecasts |
+| Spatial Clustering | Geographic visualization of station profiles |
+| Network Analysis | Centrality, accessibility, route planning and structural robustness |
+
+### Digital Twin Simulation
+
+The simulation reconstructs scheduled train trajectories using official GTFS data.
+
+Features:
+
+- Date-specific service calendars.
 - Continuous train position interpolation.
 - Client-side JavaScript animation.
 - Adjustable simulation speed.
 - Interactive geographic map.
-- Real-time simulated activity indicators.
-- Train status, destination and next-station tooltips.
+- Simulated train activity indicators.
+- Train status and next-station information.
 
-### Numerical validation
+### Numerical Validation
 
-The Python and JavaScript simulation engines were compared
-at nine timestamps on November 23, 2026.
+The Python and JavaScript simulation engines were compared at nine timestamps on November 23, 2026.
 
 | Metric | Result |
 |---|---:|
@@ -77,11 +170,130 @@ at nine timestamps on November 23, 2026.
 | Compared train positions | 2,412 |
 | Mismatches | 0 |
 | Maximum coordinate error | 0 degrees |
-| Observed animation frequency | 30 FPS |
+| Observed animation frequency during validation | 30 FPS |
 
-### Limitations
+## Repository Structure
 
-- Train positions are simulated from scheduled GTFS data.
-- Trajectories use linear interpolation between stations.
-- Actual delays and passenger occupancy are not represented.
-- The current OpenStreetMap basemap is intended for development.
+```text
+paris-metro-project/
+├── data/
+│   ├── raw/
+│   │   ├── gtfs/
+│   │   └── validations/
+│   └── processed/
+│       ├── metro/
+│       └── integrated/
+├── notebooks/
+│   ├── 01_gtfs_exploration.ipynb
+│   ├── 02_validations_exploration.ipynb
+│   ├── 03_data_integration.ipynb
+│   ├── 04_supply_demand_analysis.ipynb
+│   ├── 05_demand_forecasting.ipynb
+│   ├── 06_spatial_clustering.ipynb
+│   ├── 07_network_analysis.ipynb
+│   └── paris_metro_digital_twin_final.ipynb
+├── dashboard/
+│   ├── app.py
+│   ├── components/
+│   └── frontend/
+├── results/
+│   ├── clustering/
+│   ├── forecasting/
+│   └── network/
+├── src/
+├── docs/
+├── setup_data.py
+├── requirements.txt
+└── README.md
+```
+
+## Installation
+
+### Prerequisites
+
+- Python 3.12 or later.
+- Git.
+- At least 3 GB of available disk space.
+- Internet connection for dataset installation and online map resources.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Flonino78/paris-metro-project.git
+cd paris-metro-project
+```
+
+### 2. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 3. Download and install datasets
+
+```bash
+python setup_data.py
+```
+
+The installation script downloads the dataset archive from GitHub Releases, verifies its SHA-256 checksum and extracts the required datasets into the project directory.
+
+### 4. Launch the dashboard
+
+```bash
+python -m streamlit run dashboard/app.py
+```
+
+Open the local URL displayed in the terminal.
+
+### 5. Run the final notebook
+
+```bash
+python -m jupyter notebook notebooks/paris_metro_digital_twin_final.ipynb
+```
+
+The consolidated notebook is the main academic deliverable. The seven specialized notebooks are retained for methodological transparency and detailed exploration.
+
+## Technologies
+
+| Category | Technologies |
+|---|---|
+| Programming | Python, JavaScript |
+| Data processing | Pandas, NumPy, PyArrow |
+| Statistical analysis | Statsmodels, SciPy |
+| Machine learning | Scikit-learn, XGBoost |
+| Network analysis | NetworkX |
+| Visualization | Matplotlib, Seaborn |
+| Dashboard | Streamlit, PyDeck |
+| Geographic visualization | Deck.gl, MapLibre, OpenStreetMap |
+| Development | Jupyter, Git, GitHub |
+
+## Limitations
+
+- Train movements are simulated from scheduled GTFS data rather than live GPS positions.
+- Linear interpolation between stations approximates train trajectories.
+- Passenger validations do not measure actual train occupancy.
+- Hourly passenger demand is estimated from aggregated temporal profiles.
+- Historical demand and scheduled supply originate from different observation periods.
+- Graph-based travel times exclude waiting times and transfer penalties.
+- Station clustering provides exploratory profiles with limited separation.
+- Forecasting accuracy decreases as the prediction horizon increases.
+- Geographic visualization depends on external online resources.
+
+## Conclusion
+
+The Paris Metro Digital Twin integrates multiple transport datasets and analytical methods into a unified decision-support prototype.
+
+The project demonstrates how statistical analysis, machine learning, spatial analysis and graph theory can complement traditional transport indicators to improve understanding of passenger demand, network accessibility and structural resilience.
+
+## Academic Context
+
+- Institution: ESILV — École Supérieure d'Ingénieurs Léonard de Vinci.
+- Course: Programming in Data Science.
+- Academic year: 2026–2027.
+- Specialization: Data and Artificial Intelligence.
+
+## Acknowledgements
+
+Transport data provided by Île-de-France Mobilités.
+
+Map data © OpenStreetMap contributors.
