@@ -99,7 +99,7 @@ def render_forecasting():
     metric_columns = st.columns(4)
     for column, label in zip(
         metric_columns,
-        ("MAE", "RMSE", "MAPE", "R²"),
+        ("MAE", "RMSE", "MAPE", "R2"),
     ):
         metric_key = "MAPE (%)" if label == "MAPE" else label
         value = selected_metrics.get(metric_key)
